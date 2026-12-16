@@ -2,18 +2,14 @@
  * @param {number} x
  * @return {boolean}
  */
-var isPalindrome = function (x) {
-    let num = x, rev = 0;
-    while (num > 0) {
-        let rem = num % 10;
-        rev = rev * 10 + rem;
-        num = Math.floor(num / 10)
+var isPalindrome = function(x) {
+    if(x < 0) return false;
+    let reverse = 0;
+    let xCopy = x; 
+    while(x > 0) {
+        let remainder = Math.floor(x%10);
+        reverse = (reverse*10) + remainder;
+        x = Math.floor(x/10); 
     }
-    if (rev == x) {
-        return true;
-    }
-    else {
-        return false
-
-    }
+    return reverse === xCopy;
 };
